@@ -23,16 +23,11 @@ fn find_angled_squares(grid: &mut CharGrid, x: i64, y: i64) -> i64{
     let max_dis = (grid.w - 1 - x).min(grid.h - 1 - y);
     let mut angle = 0;
     let mut ans = 0;
-    // println!("{} {}", max_angle, max_dis);
     while angle <= max_angle {
         let mut dis = 1;
         while dis <= max_dis {
             let d = dis;
             dis += 1;
-            // println!("{} {}", x, y);
-            // println!("{} {}", x + d, y + angle);
-            // println!("{} {}", x - angle, y + d);
-            // println!("{} {}", x + d - angle, y + d + angle);
             if !grid.is_char(x + d, y + angle, '#') {continue;}
             if !grid.is_char(x - angle, y + d, '#') {continue;}
             if !grid.is_char(x - angle + d, y + angle + d, '#') {continue;}
@@ -50,7 +45,6 @@ fn pt1(input: &str){
         for x in 0..grid.w{
             let ch = grid.try_get(x, y).unwrap();
             if ch != '#' {continue;}
-            // println!("here");
             ans += find_squares(&mut grid, x, y);
         }
     }
@@ -64,7 +58,6 @@ fn pt2(input: &str){
         for x in 0..grid.w{
             let ch = grid.try_get(x, y).unwrap();
             if ch != '#' {continue;}
-            // println!("here");
             ans += find_angled_squares(&mut grid, x, y);
         }
     }

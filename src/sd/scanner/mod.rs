@@ -31,10 +31,15 @@ pub trait Scanner{
             break;
         }
     }
+    fn skip_line(&mut self){
+        while let Some(c) = self.next() {
+            if c == '\n' {break;}
+        }
+    }
     fn match_char(&mut self, c: char) -> bool{
         let pos = self.get_pos();
         if let Some(ch) = self.next() {
-            return  true;
+            if c == ch {return true;}
         }
         self.set_pos(pos);
         false

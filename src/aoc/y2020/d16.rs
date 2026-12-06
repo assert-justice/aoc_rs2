@@ -47,6 +47,16 @@ fn get_error_rate(ranges: &Vec<Range>, scanner: &mut StrScanner) -> i64{
     er
 }
 
+fn parse_card(scanner: &mut StrScanner) -> Vec<i64>{
+    let mut res = Vec::new();
+    loop {
+        let n = scanner.match_i64().unwrap();
+        res.push(n);
+        if !scanner.match_char(',') {break;}
+    }
+    res
+}
+
 fn pt1(input: &str){
     let mut scanner = &mut StrScanner::new(input);
     let ranges = parse_ranges(&mut scanner);
@@ -58,7 +68,11 @@ fn pt1(input: &str){
     println!("ans: {ans}");
 }
 
-fn pt2(input: &str){}
+fn pt2(input: &str){
+    let mut scanner = &mut StrScanner::new(input);
+    let ranges = parse_ranges(&mut scanner);
+    scanner.skip_line(); scanner.skip(); scanner.skip_line(); // skip your ticket and nearby tickets lines
+}
 
 pub fn run(part: i32, input:&str){
     if part == 1 {pt1(input);}

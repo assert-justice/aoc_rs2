@@ -22,19 +22,6 @@ fn match_token(scanner: &mut StrScanner) -> Token{
     else {Token::None}
 }
 
-// fn eval(scanner: &mut StrScanner, acc: i64) -> Option<i64>{
-//     // let mut res = 0;
-//     println!("{acc}");
-//     // if let Some(val) = primary(scanner) {return eval(scanner, val);}
-//     let next = match_token(scanner);
-//     let res = match next{
-//         Token::Add => eval(scanner, acc).unwrap(),
-//         Token::Mul => eval(scanner, acc).unwrap(),
-//         _ => {acc}
-//     };
-//     Some(res)
-// }
-
 fn primary(scanner: &mut StrScanner) -> Option<i64>{
     let mut next = match_token(scanner);
     match next {
@@ -45,7 +32,7 @@ fn primary(scanner: &mut StrScanner) -> Option<i64>{
 }
 
 fn eval(scanner: &mut StrScanner) -> Option<i64>{
-    let mut res = 0; 
+    let mut res = 0;
     if let Some(v) = primary(scanner){res = v}
     else {return None;}
     loop {
@@ -60,10 +47,13 @@ fn eval(scanner: &mut StrScanner) -> Option<i64>{
 }
 
 fn pt1(input: &str){
-    let mut scanner = StrScanner::new(input);
     let mut ans = 0;
-    while let Some(v) = eval(&mut scanner) {
-        ans += v;
+    for line in input.lines(){
+        let mut scanner = StrScanner::new(line);
+        if let Some(v) = eval(&mut scanner) {
+            ans += v;
+            // println!("{}", v);
+        }
     }
     // ans += eval(&mut scanner).unwrap();
     println!("ans: {ans}");

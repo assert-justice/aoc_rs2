@@ -48,14 +48,11 @@ fn eval(scanner: &mut StrScanner) -> Option<i64>{
 
 fn pt1(input: &str){
     let mut ans = 0;
-    for line in input.lines(){
-        let mut scanner = StrScanner::new(line);
-        if let Some(v) = eval(&mut scanner) {
-            ans += v;
-            // println!("{}", v);
-        }
+    let mut scanner = StrScanner::new(input);
+    while let Some(v) = eval(&mut scanner) {
+        ans += v;
+        scanner.skip();
     }
-    // ans += eval(&mut scanner).unwrap();
     println!("ans: {ans}");
 }
 

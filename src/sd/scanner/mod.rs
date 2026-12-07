@@ -15,7 +15,7 @@ pub trait Scanner{
         loop {
             let pos = self.get_pos();
             if let Some(ch) = self.next() {
-                if ch == '\n' || ch.is_whitespace() {continue;}
+                if ch.is_whitespace() {continue;}
             }
             self.set_pos(pos);
             break;
@@ -25,7 +25,7 @@ pub trait Scanner{
         loop {
             let pos = self.get_pos();
             if let Some(ch) = self.next() {
-                if ch.is_whitespace() {continue;}
+                if !self.match_eol() && ch.is_whitespace() {continue;}
             }
             self.set_pos(pos);
             break;

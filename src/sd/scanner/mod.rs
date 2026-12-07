@@ -108,6 +108,20 @@ pub trait Scanner{
         }
         else {false}
     }
+    fn match_ident(&mut self) -> Option<String>{
+        if !self.peek().is_alphabetic() {return None;}
+        let mut res = String::new();
+        loop {
+            if let Some(c) = self.match_alpha() {
+                res.push(c);
+            }
+            else if let Some(c) = self.match_digit() {
+                res.push(c);
+            }
+            else {break;}
+        }
+        Some(res)
+    }
     fn seek_ch(&mut self, c: char) -> bool{
         loop {
             if self.peek() == c {return true;}

@@ -100,6 +100,14 @@ pub trait Scanner{
         }
         Some(res)
     }
+    fn match_eol(&mut self) -> bool{
+        if self.match_char('\n') {true}
+        else if self.match_char('\r'){
+            self.match_char('\n');
+            true
+        }
+        else {false}
+    }
     fn seek_ch(&mut self, c: char) -> bool{
         loop {
             if self.peek() == c {return true;}

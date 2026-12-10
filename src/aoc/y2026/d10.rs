@@ -5,7 +5,7 @@ use crate::{char_grid::{CARDINALS, CharGrid}, sd::scanner::{Scanner, str_scanner
 
 struct Map{
     grid: CharGrid,
-    robot_starts: Vec<(i64,i64)>,
+    robot_coords: Vec<(i64,i64)>,
 }
 
 impl Map{
@@ -37,9 +37,32 @@ impl Map{
         }
         let res = Self { 
             grid, 
-            robot_starts,
+            robot_coords: robot_starts,
         };
         Some(res)
+    }
+    fn cost(&self, robot_coords: &Vec<(i64,i64)>) -> usize{
+        let mut res = 0;
+        for (x,y) in robot_coords{
+            res += bfs(&self.grid, *x, *y);
+        }
+        res
+    }
+    fn move_robots(&self, robot_coords: &Vec<(i64,i64)>, dir_idx: usize) -> (Vec<(i64,i64)>,usize){
+        let mut res = Vec::new();
+        let mut moved = 0;
+        let (dx, dy) = CARDINALS[dir_idx];
+        for(x,y) in robot_coords{
+            let (tx,ty) = (dx + *x, dy + *y);
+            if robot_coords.contains(&(tx,ty)) {panic!("collision");}
+            let ch = self.grid.try_get(tx, ty).unwrap();
+            if ch == '#' {res.push((*x,*y));}
+            else {
+                res.push((tx,ty));
+                moved += 1;
+            }
+        }
+        (res, moved)
     }
 }
 
@@ -69,6 +92,23 @@ fn bfs(grid: &CharGrid, start_x: i64, start_y: i64) -> usize{
         }
         open = temp;
     }
+    res - 1
+}
+
+fn solve(map: &Map, robot_coords: Vec<(i64,i64)>, visited: &mut HashSet<Vec<(i64,i64)>>) -> usize{
+    if map.cost(&robot_coords) == 0 {return 1;}
+    let mut choices = Vec::new();
+    for dir_idx in 0..4{
+        let (rcs, moved) = map.move_robots(&robot_coords, dir_idx);
+        if moved > 0 {choices.push(rcs);}
+    }
+    visited.insert(robot_coords);
+    choices.sort_by_cached_key(|c|map.cost(c));
+    let mut res = usize::MAX;
+    for c in choices{
+        let steps = solve(map, c, visited);
+        if steps > 0 && steps < res {res = steps;}
+    }
     res
 }
 
@@ -77,8 +117,8 @@ fn pt1(input: &str){
     let mut ans = 1;
     while let Some(map) = Map::try_match(&mut scanner) {
         let mut total = 0;
-        for (start_x, start_y) in &map.robot_starts{
-            let steps = bfs(&map.grid, *start_x, *start_y) - 1;
+        for (start_x, start_y) in &map.robot_coords{
+            let steps = bfs(&map.grid, *start_x, *start_y);
             // println!("{start_x},{start_y}: {steps}");
             total += steps;
         }
@@ -90,7 +130,15 @@ fn pt1(input: &str){
     // let ans = bfs(&map.grid, 13, 1);
     println!("ans: {ans}");
 }
-fn pt2(input: &str){}
+
+fn pt2(input: &str){
+    let mut scanner = StrScanner::new(input);
+    let mut ans = 1;
+    while let Some(map) = Map::try_match(&mut scanner) {
+        ans *= solve(&map, map.robot_coords.clone(), &mut HashSet::new());
+        break;
+    }
+}
 
 pub fn run(part: i32, input:&str){
     if part == 1 {pt1(input);}

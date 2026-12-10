@@ -19,6 +19,8 @@ pub fn run(day: i32, part: i32, input: &str){
         5 => d05::run(part, input),
         6 => d06::run(part, input),
         7 => d07::run(part, input),
+        8 => d08::run(part, input),
+        10 => d10::run(part, input),
         _ => panic!("bad day"),
     }
 }

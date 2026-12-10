@@ -44,6 +44,16 @@ pub trait Scanner{
         self.set_pos(pos);
         false
     }
+    fn match_any(&mut self, chars: &str) -> Option<char>{
+        let pos = self.get_pos();
+        if let Some(ch) = self.next(){
+            if chars.contains(ch){
+                return Some(ch);
+            }
+        }
+        self.set_pos(pos);
+        None
+    }
     fn match_str(&mut self, pattern: &str) -> bool{
         let pos = self.get_pos();
         let mut broken = false;

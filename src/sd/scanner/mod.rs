@@ -96,6 +96,22 @@ pub trait Scanner{
         }
         Some(res)
     }
+    fn match_i64_neg(&mut self) -> Option<i64>{
+        let pos = self.get_pos();
+        let neg = if self.match_char('-'){
+            self.skip_whitespace();
+            true
+        }
+        else {false};
+        if let Some(val) = self.match_i64() {
+            if neg {Some(-val)}
+            else {Some(val)}
+        }
+        else{
+            self.set_pos(pos);
+            None
+        }
+    }
     fn match_usize(&mut self) -> Option<usize>{
         let mut res = 0;
         if let Some(ch) = self.match_digit() {

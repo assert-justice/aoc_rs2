@@ -10,6 +10,7 @@ mod d07;
 mod d08;
 mod d10;
 mod d11;
+mod d12;
 
 pub fn run(day: i32, part: i32, input: &str){
     match day {
@@ -23,6 +24,7 @@ pub fn run(day: i32, part: i32, input: &str){
         8 => d08::run(part, input),
         10 => d10::run(part, input),
         11 => d11::run(part, input),
+        12 => d12::run(part, input),
         _ => panic!("bad day"),
     }
 }
